@@ -39,12 +39,6 @@ body {
     text-align: left;
 }
 
-.table td.actions {
-    white-space: nowrap;
-    width: 1%;
-    text-align: center;
-}
-
 .btn, .btn-primary, .btn-secondary {
     border-radius: 0.25rem;
     padding: 0.45rem 0.75rem;

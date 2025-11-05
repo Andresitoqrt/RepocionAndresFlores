@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalEl = document.getElementById("productModal");
   const lbModal = document.getElementById("productModalLabel");
   const btnAdd = document.getElementById("btnAddProduct");
-  // If Bootstrap JS is still present on the page, use its Modal; otherwise use custom overlay
   let bsModal = null;
   try {
     if (typeof window !== "undefined" && window.bootstrap && window.bootstrap.Modal) {
@@ -49,12 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
     lbModal.textContent = "Agregar Producto";
     showModal();
   });
-
-  // Modal close handlers (custom modal)
   modalEl.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', hideModal));
   const btnCancel = document.getElementById('btnCancelProduct');
   if (btnCancel) btnCancel.addEventListener('click', hideModal);
-  // Close when clicking on overlay
   modalEl.addEventListener('click', (e) => { if (e.target === modalEl) hideModal(); });
 
   form.addEventListener("submit", async (e) => {
@@ -85,10 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadProducts() {
     try {
       const response = await getProducts();
-      tableBody.innerHTML = "";
-      
-      // Ensure we have an array of products
-      const products = Array.isArray(response) ? response : [];
+  tableBody.innerHTML = "";
+
+  const products = Array.isArray(response) ? response : [];
 
       if (!products || products.length === 0) {
         tableBody.innerHTML =
@@ -118,10 +113,26 @@ document.addEventListener("DOMContentLoaded", () => {
         tdStock.textContent = prod.stockProducto;
 
         const tdBtns = document.createElement("td");
-        tdBtns.className = "actions";
         tdBtns.innerHTML = `
-          <button class="btn btn-action edit-btn" title="Editar">✎</button>
-          <button class="btn btn-action delete-btn" title="Eliminar">×</button>
+          <button class="btn btn-sm btn-outline-secondary edit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-square-pen">
+            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </button>
+          <button class="btn btn-sm btn-outline-danger delete-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-trash">
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            <path d="M3 6h18"/>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
         `;
 
         tdBtns.querySelector(".edit-btn").addEventListener("click", () => {
